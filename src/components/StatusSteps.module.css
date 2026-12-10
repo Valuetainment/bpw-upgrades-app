@@ -1,0 +1,30 @@
+.steps {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-muted);
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-line);
+  border-radius: 50%;
+}
+
+.done {
+  color: var(--color-ink);
+}
+
+.done .dot {
+  border-color: var(--color-ok);
+  background: var(--color-ok);
+}

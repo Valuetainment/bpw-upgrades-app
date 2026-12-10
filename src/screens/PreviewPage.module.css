@@ -1,0 +1,44 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-field);
+  background: var(--color-ink);
+}
+
+.label {
+  margin-right: var(--space-2);
+  color: var(--color-on-dark);
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+.link {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 6px;
+  color: var(--color-on-dark);
+  font-size: var(--text-small);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--color-on-dark);
+  background: rgb(255 255 255 / 0.1);
+}
+
+.link[aria-current="true"] {
+  background: var(--color-card);
+  color: var(--color-ink);
+}
+
+.pick {
+  color: var(--color-muted);
+}

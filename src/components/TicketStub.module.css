@@ -1,0 +1,113 @@
+.stub {
+  --notch: 10px;
+  --band: 40px;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--band) minmax(0, 1fr);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.stub::before,
+.stub::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--band) - var(--notch));
+  width: calc(var(--notch) * 2);
+  height: calc(var(--notch) * 2);
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background: var(--color-paper);
+}
+
+.stub::before {
+  top: calc(var(--notch) * -1);
+}
+
+.stub::after {
+  bottom: calc(var(--notch) * -1);
+}
+
+.band {
+  display: grid;
+  place-items: center;
+  border-right: 2px dashed rgb(255 255 255 / 0.55);
+  transition: background var(--duration-band) ease;
+}
+
+.bandLabel {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.general {
+  background: var(--tier-general);
+  color: var(--tier-on-general);
+}
+
+.gold {
+  background: var(--tier-gold);
+  color: var(--tier-on-gold);
+}
+
+.platinum {
+  background: var(--tier-platinum);
+  color: var(--tier-on-platinum);
+}
+
+.other {
+  background: var(--color-ink);
+  color: var(--color-on-dark);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-4) var(--space-3) var(--space-4) var(--space-4);
+}
+
+.event {
+  color: var(--color-muted);
+  font-size: var(--text-small);
+}
+
+.when {
+  white-space: nowrap;
+}
+
+.tier {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-subheading);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.you {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-ok-soft);
+  color: var(--color-ok);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.holder {
+  font-size: var(--text-body);
+}
+
+.action {
+  margin-top: var(--space-3);
+}

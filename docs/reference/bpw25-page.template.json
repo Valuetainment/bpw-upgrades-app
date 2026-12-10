@@ -1,0 +1,269 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "btp_landing",
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-primary--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "color_scheme": "",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "btp_template_n9jfEA": {
+      "type": "btp_template",
+      "blocks": {
+        "config_UeQbab": {
+          "type": "config",
+          "settings": {
+            "dark_color": "#0d0d0d",
+            "light_color": "#ffffff",
+            "primary_color": "#d80308",
+            "primary_hover_color": "#b20004",
+            "secondary_hover_color": "#237b00",
+            "secondary_color": "#75a9c3",
+            "purple_color": "#183849",
+            "gold_color": "#b78a39",
+            "grey_color": "#717171",
+            "grey2_color": "#5e5e5e",
+            "bg_color": "#ffffff",
+            "bg_dark_color": "#10212c",
+            "font_family": "Inter"
+          }
+        },
+        "header_7JGgxP": {
+          "type": "header",
+          "settings": {
+            "header_logo": "shopify://shop_images/BPW25-Logo.png",
+            "header_mobile_logo": "shopify://shop_images/BPW25-Logo.png",
+            "text_logo": "",
+            "header_menu": "bpw25",
+            "show_phone": true,
+            "background": "",
+            "background_menu": "",
+            "phone_number": "561-821-8130",
+            "button_label": "Secure Tickets",
+            "button_label_mobile": "",
+            "button_link": "/#tickets"
+          }
+        },
+        "feature_collection_ULVNgc": {
+          "type": "feature-collection",
+          "settings": {
+            "collection": "bpw-upgrade",
+            "title": ""
+          }
+        },
+        "footer_AdjjtK": {
+          "type": "footer",
+          "settings": {
+            "footer_logo": "shopify://shop_images/BPW25-Logo.png",
+            "footer_mobile_logo": "shopify://shop_images/BPW25-Logo.png",
+            "background": "",
+            "footer_text": "BPW is a full-day virtual strategy workshop that helps leaders plan, organize, and execute their next year of growth. In one day, attendees create a complete 2026 business plan built on clarity, structure, and measurable results.",
+            "menu_1_title": "BPW",
+            "menu_1": "bpw25",
+            "menu_2_title": "Quick Links",
+            "menu_2": "quick-links",
+            "legal_name": "Bet-David Consulting",
+            "legal_links": "bpw-legal-links",
+            "instagram_url": "https://www.instagram.com/betdavidconsulting/",
+            "facebook_url": "https://www.facebook.com/profile.php?id=61554259991903",
+            "linkedin_url": "https://www.linkedin.com/company/bet-david-consulting/"
+          }
+        }
+      },
+      "block_order": [
+        "config_UeQbab",
+        "header_7JGgxP",
+        "feature_collection_ULVNgc",
+        "footer_AdjjtK"
+      ],
+      "custom_css": [
+        ".btp_featured_collection__grid {display: flex; grid-template-columns: repeat(1, 1fr); justify-content: space-around;}",
+        ".btp_featured_collection__item {width: 400px;}",
+        "@media (max-width: 600px) {.btp_featured_collection__item {width: 280px; }}"
+      ],
+      "name": "BTP Template",
+      "settings": {
+        "SUBDOMAIN": "bpw",
+        "custom_css": ""
+      }
+    },
+    "featured_product_ntxV4x": {
+      "type": "featured-product",
+      "blocks": {
+        "media": {
+          "type": "_media-without-appearance",
+          "name": "t:names.product_media",
+          "static": true,
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/BPW25-Badge-Thumbnail.jpg",
+            "link": "",
+            "video_loop": true,
+            "video_autoplay": false,
+            "image_position": "contain",
+            "video_position": "cover"
+          },
+          "blocks": {}
+        },
+        "featured-product": {
+          "type": "_featured-product",
+          "name": "t:names.product",
+          "static": true,
+          "settings": {},
+          "blocks": {
+            "featured-product-title": {
+              "type": "product-title",
+              "name": "t:names.title",
+              "static": true,
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h3",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "featured-product-price": {
+              "type": "_featured-product-price",
+              "name": "t:names.price",
+              "static": true,
+              "settings": {
+                "show_sale_price_first": true,
+                "type_preset": ""
+              },
+              "blocks": {}
+            },
+            "featured-product-gallery": {
+              "type": "_featured-product-gallery",
+              "name": "t:names.image",
+              "disabled": true,
+              "static": true,
+              "settings": {
+                "image_ratio": "adapt",
+                "constrain_to_viewport": "contain"
+              },
+              "blocks": {}
+            },
+            "featured-product-swatches": {
+              "type": "swatches",
+              "name": "t:names.swatches",
+              "static": true,
+              "settings": {
+                "product_swatches_alignment": "flex-start",
+                "product_swatches_alignment_mobile": "flex-start",
+                "hide_padding": true,
+                "product_swatches_padding_top": 4,
+                "product_swatches_padding_bottom": 0,
+                "product_swatches_padding_left": 0,
+                "product_swatches_padding_right": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": []
+        }
+      },
+      "disabled": true,
+      "custom_css": [
+        ".media-block__media {position: static; max-width: 540px;}",
+        ".featured-product-section .section-content-wrapper {display: inline-block; max-width: 1200px; padding-top: 20px; padding-bottom: 40px;}",
+        ".color-scheme-1 {text-align: center; font-size: 1.3em;}",
+        "@media (max-width: 600px) {.featured-product-section .section-content-wrapper {display: inline-block; padding-bottom: 20px; } .media-block__media {max-width: 250px; } .color-scheme-1 {font-size: 0.9em; }}"
+      ],
+      "name": "t:names.featured_product",
+      "settings": {
+        "product": "bpw-upgrade-platinum",
+        "layout": "media-left",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "btp_featured_collection_grid_6QH3J3": {
+      "type": "btp_featured_collection_grid",
+      "disabled": true,
+      "custom_css": [
+        ".btp_featured_collection__grid {display: flex; grid-template-columns: repeat(1, 1fr); justify-content: space-around;}",
+        ".btp_featured_collection__item {width: 400px;}",
+        "@media (max-width: 600px) {.btp_featured_collection__item {width: 280px; }}"
+      ],
+      "name": "BTP Featured Collection",
+      "settings": {
+        "SUBDOMAIN": "bpw",
+        "collection": "bpw-upgrade",
+        "title": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "btp_template_n9jfEA",
+    "featured_product_ntxV4x",
+    "btp_featured_collection_grid_6QH3J3"
+  ]
+}

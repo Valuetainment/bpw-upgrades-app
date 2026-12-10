@@ -1,0 +1,27 @@
+.banner {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-field);
+  font-size: var(--text-body);
+}
+
+.error {
+  background: var(--color-error-soft);
+  color: var(--color-red-dark);
+}
+
+.info {
+  background: var(--color-info-soft);
+  color: var(--color-info-ink);
+}
+
+.warn {
+  background: var(--color-warn-soft);
+  color: var(--color-warn);
+}
+
+.ok {
+  background: var(--color-ok-soft);
+  color: var(--color-ok);
+}

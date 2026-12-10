@@ -1,0 +1,210 @@
+/* Saved from https://bpw.betdavidconsulting.com/pages/upgrade-general
+   on 10 December 2026. This is the public General → Platinum landing.
+   It is not the holder upgrades app. Styles only — no page markup. */
+
+/* Theme tokens from btp.css :root. The theme's rem unit is scaled
+   (html font-size is a vw value), so do not copy btp rem sizes as px. */
+:root {
+  --dark: #0d0d0d;
+  --light: #fff;
+  --primary: #d80308;
+  --primary-hover: #b20004;
+  --secondary: #75a9c3;
+  --secondary-hover: #237b00;
+  --purple: #183849;
+  --gold: #b78a39;
+  --grey: #717171;
+  --grey-2: #5e5e5e;
+  --bg: #fff;
+  --bg-dark: #10212c;
+  --font-body: "Inter", sans-serif;
+  --font-display: "Teko", sans-serif;
+}
+
+/* This page also prints a second :root that the landing does not use
+   for the upgrade card. Kept so the override is not lost. */
+.upgrade-general-override {
+  --primary: #ff7433;
+  --primary-hover: #c14104;
+  --secondary: #1769e0;
+  --secondary-hover: #0a52ba;
+  --gold: #ffffff;
+  --bg-dark: #1769e0;
+}
+
+/* The card on the page. Pixel values, safe to reuse. */
+.bpwu {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: #071a2d;
+  text-align: center;
+  margin: 0 calc(50% - 50vw);
+  width: 100vw;
+  padding: 40px 16px 0;
+}
+
+.bpwu * {
+  box-sizing: border-box;
+}
+
+.bpwu .wrap {
+  max-width: 1068px;
+  margin: 0 auto;
+}
+
+.bpwu .label {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+}
+
+.bpwu h2 {
+  font-family: "Teko", sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin: 0;
+  color: #071a2d;
+  font-size: clamp(40px, 5.5vw, 56px);
+  line-height: 1;
+}
+
+.bpwu .meta {
+  font-size: 18px;
+  line-height: 25px;
+  max-width: 850px;
+  margin: 14px auto 36px;
+}
+
+.bpwu .card {
+  max-width: 378px;
+  margin: 0 auto;
+  text-align: left;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(3, 40, 120, 0.18);
+  backdrop-filter: blur(6px);
+}
+
+.bpwu .card .head {
+  background: linear-gradient(90deg, #071a2d, #2b4c7a);
+  padding: 10px 16px;
+  font-family: "Teko", sans-serif;
+  font-size: 28px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.bpwu .card .body {
+  padding: 24px;
+}
+
+.bpwu .price {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  margin: 0;
+}
+
+.bpwu ul {
+  list-style: none;
+  margin: 18px 0 28px;
+  padding: 0;
+  min-height: 96px;
+}
+
+.bpwu li {
+  position: relative;
+  padding-left: 26px;
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.bpwu li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  width: 6px;
+  height: 11px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.bpwu a.upg {
+  display: block;
+  text-align: center;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #071a2d, #2b4c7a);
+  border: 0;
+  box-shadow: none;
+}
+
+.bpwu a.upg:hover {
+  filter: brightness(1.15);
+}
+
+.bpwu .close {
+  color: #fff;
+  padding: 72px 16px 61px;
+}
+
+.bpwu .close h3 {
+  font-family: "Teko", sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin: 0 auto;
+  max-width: 960px;
+  font-size: clamp(32px, 4.4vw, 48px);
+  line-height: 1;
+}
+
+.bpwu .close p {
+  font-size: 18px;
+  line-height: 25px;
+  max-width: 600px;
+  margin: 16px auto 0;
+}
+
+.bpwu-section {
+  background: linear-gradient(180deg, #d3e4f8 0%, #c6ddf8 22%, #5b98f0 52%, #0050db 74%, #0050db 100%);
+}
+
+@media (max-width: 760px) {
+  .bpwu {
+    padding: 56px 16px 0;
+  }
+
+  .bpwu .label {
+    font-size: 13px;
+  }
+
+  .bpwu .meta {
+    font-size: 16px;
+    line-height: 23px;
+    margin: 12px auto 28px;
+  }
+
+  .bpwu .close {
+    padding: 48px 16px 41px;
+  }
+
+  .bpwu .close p {
+    font-size: 16px;
+    line-height: 23px;
+  }
+}

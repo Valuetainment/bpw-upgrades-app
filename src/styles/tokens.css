@@ -1,0 +1,50 @@
+:root {
+  --color-red: #c00004;
+  --color-red-dark: #9a0003;
+  --color-ink: #16181f;
+  --color-paper: #f4f5f7;
+  --color-card: #ffffff;
+  --color-line: #e3e5ea;
+  --color-muted: #6b7080;
+  --color-on-dark: #ffffff;
+
+  --color-ok: #1f7a4d;
+  --color-ok-soft: #e4f2ea;
+  --color-warn: #8a5a00;
+  --color-warn-soft: #fff6e0;
+  --color-info-ink: #1d3686;
+  --color-info-soft: #e5edf7;
+  --color-error-soft: #fdeceb;
+
+  --tier-general: #6f7378;
+  --tier-gold: linear-gradient(160deg, #b78a39 0%, #e2c27c 100%);
+  --tier-platinum: linear-gradient(115deg, #c3c8cf 0%, #eef0f3 45%, #b3b9c2 100%);
+  --tier-on-general: #ffffff;
+  --tier-on-gold: #2b1f08;
+  --tier-on-platinum: #16181f;
+
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Teko", "Arial Narrow", sans-serif;
+
+  --text-heading: 2rem;
+  --text-subheading: 1.125rem;
+  --text-body: 0.9375rem;
+  --text-small: 0.8125rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-card: 12px;
+  --radius-field: 10px;
+  --radius-pill: 999px;
+
+  --tap-min: 44px;
+  --shell-max: 560px;
+  --shadow-card: 0 1px 2px rgb(22 24 31 / 0.06);
+  --duration-band: 300ms;
+}

@@ -1,0 +1,47 @@
+.icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 26px;
+}
+
+.progress {
+  border: 3px solid var(--color-line);
+  border-top-color: var(--color-red);
+  animation: turn 1s linear infinite;
+}
+
+.info {
+  border: 3px solid var(--color-line);
+}
+
+.ok {
+  background-color: var(--color-ok-soft);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f7a4d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+}
+
+.warn {
+  background-color: var(--color-warn-soft);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a5a00' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 6v7M12 17.5v.5'/%3E%3C/svg%3E");
+}
+
+.body {
+  font-size: 1rem;
+}
+
+.warnBody {
+  color: var(--color-warn);
+}
+
+.actions {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
