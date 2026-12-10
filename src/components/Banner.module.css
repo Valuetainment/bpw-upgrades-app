@@ -2,6 +2,7 @@
   display: grid;
   gap: var(--space-3);
   padding: var(--space-4);
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
   border-radius: var(--radius-field);
   font-size: var(--text-body);
 }

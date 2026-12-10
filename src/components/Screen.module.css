@@ -1,6 +1,13 @@
 .screen {
   display: grid;
   gap: var(--space-5);
+  animation: enter 240ms var(--ease-out) 1;
+}
+
+@keyframes enter {
+  from {
+    transform: translateY(6px);
+  }
 }
 
 .head {
