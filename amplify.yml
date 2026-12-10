@@ -8,7 +8,7 @@ frontend:
       commands:
         - npm run typecheck
         - npm test
-        - npm run build
+        - npm run build:$AWS_BRANCH
   artifacts:
     baseDirectory: dist
     files:
