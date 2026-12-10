@@ -1,20 +1,35 @@
 .icon {
-  width: 56px;
-  height: 56px;
+  box-sizing: border-box;
+  width: 64px;
+  height: 64px;
+  margin-inline: auto;
   border-radius: 50%;
   background-position: center;
   background-repeat: no-repeat;
-  background-size: 26px;
+  background-size: 28px;
 }
 
 .progress {
-  border: 3px solid var(--color-line);
+  border: 5px solid var(--color-line);
   border-top-color: var(--color-red);
-  animation: turn 1s linear infinite;
+  animation: turn 800ms linear infinite;
 }
 
 .info {
   border: 3px solid var(--color-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress {
+    animation: pulse 1.4s ease-in-out infinite !important;
+    border-color: var(--color-red);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
 }
 
 .ok {
