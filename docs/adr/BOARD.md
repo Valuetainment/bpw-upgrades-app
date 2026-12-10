@@ -36,7 +36,7 @@ All front-end dev work is done against mocks. Remaining items need other people 
 | Height message `bpw-upgrades:height` | Done | `src/flow/useParentHeight.ts`. Only posts when framed. |
 | Live client | Done, not run against staging | `src/services/live.ts`. Waiting on CORS and the three routes. |
 | Shopify embed on the BPW page | Not this repo | The store page is edited in Shopify, after a staging URL exists. [DT-4681](https://minnectapp.atlassian.net/browse/DT-4681) |
-| Amplify host and browser permission | Blocked | Dwayne. [DT-4680](https://minnectapp.atlassian.net/browse/DT-4680) |
+| Amplify host and browser permission | Out of scope here | Handled separately by Rakeem |
 | `GET /upgrades`, checkout, status | Blocked | Backend. [DT-4678](https://minnectapp.atlassian.net/browse/DT-4678) |
 | Real Shopify checkout | Blocked | Casey installs the app. Until then checkout is test mode. |
 | Storybook | Later, low priority | Prototype host and a mock stand-in for the Shopify page. Wrapper HTML and CSS come from you. |
@@ -73,7 +73,7 @@ Put these in `.env.local` (see `.env.example`). The browser holds no secret.
 | `VITE_UPGRADE_SLUG` | `bpw-2026-upgrade` | same |
 | `VITE_SUPPORT_EMAIL` | `support@valuetainment.com` | Fabian's answer to Q1 |
 
-Needed from others before live testing: `http://localhost:5173` and the Amplify address on the allowed-callers list (Dwayne), the three routes live on staging (backend), and Fabian's staging test emails.
+Needed from others before live testing: `http://localhost:5173` and the Amplify address on the allowed-callers list (handled separately by Rakeem), the three routes live on staging (backend), and Fabian's staging test emails.
 
 ## How to run
 

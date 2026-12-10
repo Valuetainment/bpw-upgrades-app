@@ -6,7 +6,7 @@ The upgrades page is its own web app, `bpw-upgrades-app`, Vite + React + TypeScr
 
 The page talks only to hubspot-microservice, slug `bpw-2026-upgrade`. That service holds the key to ticketing-service. The browser holds no secret.
 
-Hosting on Amplify, with the staging address allowed to call the service, is Dwayne's work and is not in this repo yet.
+Hosting on Amplify, with the staging address allowed to call the service, is handled separately by Rakeem and is not in this repo yet.
 
 The BPW Shopify page is also not in this repo. This app does not ship a theme or the iframe snippet. It posts `bpw-upgrades:height` so a store page can resize the frame later. Opened on its own, that message is unused.
 
