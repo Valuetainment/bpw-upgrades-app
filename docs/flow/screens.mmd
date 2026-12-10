@@ -1,0 +1,14 @@
+stateDiagram-v2
+    [*] --> Email
+    Email --> Code: code sent
+    Code --> Tickets: code verified
+    Tickets --> Confirm: choose an upgrade
+    Confirm --> Tickets: back
+    Confirm --> Status: confirm, checkout tab opens
+    Status --> Status: polling
+    Status --> Done: COMPLETE
+    Status --> HelpMessage: FAILED or REFUND_NEEDED
+    Status --> Stalled: no change for 20 min
+    Done --> [*]
+    Tickets --> Problem: service down, closed, no tickets
+    Problem --> Email: sign out or retry

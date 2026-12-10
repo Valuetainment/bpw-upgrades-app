@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>BPW 2026 ticket upgrades: end-to-end flow</title>
+  <style>
+    @page { size: letter landscape; margin: 0.5in; }
+    body { font-family: Inter, system-ui, sans-serif; color: #16181f; margin: 24px; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    h2 { font-size: 15px; margin: 0 0 8px; }
+    p { margin: 0 0 12px; color: #6b7080; font-size: 12px; }
+    section { margin-bottom: 24px; }
+    .page-break { break-before: page; }
+    .mermaid { text-align: center; }
+    ul { font-size: 12px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <h1>BPW 2026 ticket upgrades: end-to-end flow</h1>
+  <p>Page talks only to hubspot-microservice. It holds the ticketing key and sends no price from the browser.</p>
+
+  <section>
+    <h2>1. Request sequence</h2>
+    <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor B as Buyer
+    participant P as Upgrade page
+    participant H as hubspot-microservice
+    participant T as ticketing-service
+    participant S as Shopify checkout
+    Note over B,P: 1. Sign in with email code
+    B->>P: Enter email
+    P->>H: POST /request-otp
+    H-->>B: Emails 6-digit code
+    B->>P: Enter code
+    P->>H: POST /verify-otp
+    H-->>P: Access token (sessionStorage)
+    Note over B,P: 2. Pick an upgrade
+    P->>H: GET /upgrades (token)
+    H->>T: Look up tickets for this email
+    T-->>H: Tickets and eligible offers
+    H-->>P: Tickets with offers (server prices)
+    B->>P: Choose a ticket and an offer
+    Note over B,S: 3. Pay
+    B->>P: Confirm
+    P->>H: POST /upgrades/checkout (ticketId, offerId)
+    H->>S: Create checkout at server-side price
+    H-->>P: requestId and checkoutUrl
+    P->>S: Opens checkout in a new tab
+    B->>S: Pays in Shopify
+    Note over P,T: 4. Fulfil and confirm
+    S-->>H: Order paid
+    H->>T: Upgrade the ticket
+    loop Status polling
+        P->>H: GET /upgrades/status/requestId
+        H-->>P: PENDING, PAID, then COMPLETE
+    end
+    P-->>B: Upgrade confirmed
+    </pre>
+  </section>
+
+  <section class="page-break">
+    <h2>2. Screens</h2>
+    <pre class="mermaid">
+stateDiagram-v2
+    [*] --> Email
+    Email --> Code: code sent
+    Code --> Tickets: code verified
+    Tickets --> Confirm: choose an upgrade
+    Confirm --> Tickets: back
+    Confirm --> Status: confirm, checkout tab opens
+    Status --> Status: polling
+    Status --> Done: COMPLETE
+    Status --> HelpMessage: FAILED or REFUND_NEEDED
+    Status --> Stalled: no change for 20 min
+    Done --> [*]
+    Tickets --> Problem: service down, closed, no tickets
+    Problem --> Email: sign out or retry
+    </pre>
+    <ul>
+      <li>The page never sends a price. Only ticketId and offerId.</li>
+      <li>The browser holds no secret. The access token lives in sessionStorage.</li>
+      <li>After payment, status is the source of truth. A stored open request or the ?r=&amp;t= link returns the buyer to it.</li>
+      <li>FAILED or REFUND_NEEDED never says "failed". It says "We've got your payment".</li>
+    </ul>
+  </section>
+
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: false, theme: "neutral" });
+    await mermaid.run();
+    window.__ready = true;
+  </script>
+</body>
+</html>

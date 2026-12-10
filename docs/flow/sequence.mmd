@@ -1,0 +1,35 @@
+sequenceDiagram
+    autonumber
+    actor B as Buyer
+    participant P as Upgrade page
+    participant H as hubspot-microservice
+    participant T as ticketing-service
+    participant S as Shopify checkout
+    Note over B,P: 1. Sign in with email code
+    B->>P: Enter email
+    P->>H: POST /request-otp
+    H-->>B: Emails 6-digit code
+    B->>P: Enter code
+    P->>H: POST /verify-otp
+    H-->>P: Access token (sessionStorage)
+    Note over B,P: 2. Pick an upgrade
+    P->>H: GET /upgrades (token)
+    H->>T: Look up tickets for this email
+    T-->>H: Tickets and eligible offers
+    H-->>P: Tickets with offers (server prices)
+    B->>P: Choose a ticket and an offer
+    Note over B,S: 3. Pay
+    B->>P: Confirm
+    P->>H: POST /upgrades/checkout (ticketId, offerId)
+    H->>S: Create checkout at server-side price
+    H-->>P: requestId and checkoutUrl
+    P->>S: Opens checkout in a new tab
+    B->>S: Pays in Shopify
+    Note over P,T: 4. Fulfil and confirm
+    S-->>H: Order paid
+    H->>T: Upgrade the ticket
+    loop Status polling
+        P->>H: GET /upgrades/status/requestId
+        H-->>P: PENDING, PAID, then COMPLETE
+    end
+    P-->>B: Upgrade confirmed
