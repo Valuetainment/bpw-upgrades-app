@@ -75,17 +75,35 @@ a.secondary:hover {
   text-decoration: none;
 }
 
+.button[aria-busy="true"]:disabled {
+  cursor: progress;
+  opacity: 1;
+}
+
 .spinner {
-  width: 1em;
-  height: 1em;
-  border: 2px solid currentColor;
-  border-right-color: transparent;
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 3px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-top-color: currentColor;
   border-radius: 50%;
-  animation: spin 700ms linear infinite;
+  animation: spin 650ms linear infinite;
 }
 
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: pulse 1.2s ease-in-out infinite;
   }
 }
