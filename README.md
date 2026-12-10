@@ -24,6 +24,15 @@ Sample mode is the default. Use code `000000`. Sample inboxes are listed on the 
 | `npm run typecheck` | TypeScript only |
 | `npm run lint` | ESLint |
 | `npm run build` | Typecheck and production build |
+| `npm run build:staging` | Build against the staging API (`.env.staging`) |
+| `npm run build:production` | Build against the production API (`.env.production`) |
+
+## Branches and releases
+
+- `staging`: push directly or merge PRs. No review needed.
+- `production`: changes only through a pull request from `staging`. The PR needs the `verify` check green and one approval. Force pushes and deletion are blocked. Use a merge commit so `staging` and `production` stay in step.
+- CI (`.github/workflows/ci.yml`) runs typecheck, lint, tests and both builds on every PR and on pushes to either branch.
+- Merging does not deploy. Amplify is not connected to GitHub yet, so each branch is deployed by uploading its build.
 
 ## Layout
 
