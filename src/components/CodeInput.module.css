@@ -14,6 +14,18 @@
   font-size: 1.5rem;
   font-weight: 600;
   text-align: center;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.box:hover {
+  border-color: #c9ccd4;
+}
+
+.box:focus-visible {
+  outline: none;
+  border-color: var(--color-red);
+  box-shadow: var(--ring-red);
 }
 
 .box[aria-invalid="true"] {

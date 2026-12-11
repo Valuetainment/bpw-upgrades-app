@@ -15,6 +15,17 @@
   border-radius: var(--radius-field);
   background: var(--color-card);
   font-size: 1rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.input:hover {
+  border-color: #c9ccd4;
+}
+
+.input:focus-visible {
+  outline: none;
+  border-color: var(--color-red);
+  box-shadow: var(--ring-red);
 }
 
 .input[aria-invalid="true"] {

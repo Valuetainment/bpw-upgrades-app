@@ -12,7 +12,15 @@
   text-align: center;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 120ms var(--ease-out);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 a.button {
@@ -41,11 +49,13 @@ a.secondary:hover {
   border: 1px solid var(--color-red);
   background: var(--color-red);
   color: var(--color-on-dark);
+  box-shadow: 0 1px 2px rgb(154 0 3 / 0.25);
 }
 
 .primary:hover:not(:disabled) {
   border-color: var(--color-red-dark);
   background: var(--color-red-dark);
+  box-shadow: 0 4px 12px rgb(154 0 3 / 0.22);
 }
 
 .secondary {
@@ -68,6 +78,12 @@ a.secondary:hover {
   color: var(--color-red);
   font-weight: 500;
   text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+.link:hover:not(:disabled) {
+  color: var(--color-red-dark);
 }
 
 .link:disabled {
@@ -75,17 +91,35 @@ a.secondary:hover {
   text-decoration: none;
 }
 
+.button[aria-busy="true"]:disabled {
+  cursor: progress;
+  opacity: 1;
+}
+
 .spinner {
-  width: 1em;
-  height: 1em;
-  border: 2px solid currentColor;
-  border-right-color: transparent;
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 3px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-top-color: currentColor;
   border-radius: 50%;
-  animation: spin 700ms linear infinite;
+  animation: spin 650ms linear infinite;
 }
 
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: pulse 1.2s ease-in-out infinite;
   }
 }

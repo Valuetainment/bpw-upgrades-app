@@ -9,6 +9,11 @@
   background: var(--color-card);
   box-shadow: var(--shadow-card);
   overflow: hidden;
+  transition: box-shadow 200ms ease;
+}
+
+.stub:hover {
+  box-shadow: var(--shadow-card-hover);
 }
 
 .stub::before,

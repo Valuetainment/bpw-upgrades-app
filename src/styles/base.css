@@ -36,6 +36,12 @@ h2 {
 
 a {
   color: var(--color-red);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+::selection {
+  background: rgb(192 0 4 / 0.16);
 }
 
 a:hover {

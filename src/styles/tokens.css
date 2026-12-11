@@ -45,6 +45,9 @@
 
   --tap-min: 44px;
   --shell-max: 560px;
-  --shadow-card: 0 1px 2px rgb(22 24 31 / 0.06);
+  --shadow-card: 0 1px 2px rgb(22 24 31 / 0.05), 0 6px 18px rgb(22 24 31 / 0.05);
+  --shadow-card-hover: 0 2px 4px rgb(22 24 31 / 0.06), 0 10px 24px rgb(22 24 31 / 0.08);
+  --ring-red: 0 0 0 3px rgb(192 0 4 / 0.14);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --duration-band: 300ms;
 }

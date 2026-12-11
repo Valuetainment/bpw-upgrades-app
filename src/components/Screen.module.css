@@ -1,6 +1,13 @@
 .screen {
   display: grid;
   gap: var(--space-5);
+  animation: enter 240ms var(--ease-out) 1;
+}
+
+@keyframes enter {
+  from {
+    transform: translateY(6px);
+  }
 }
 
 .head {
@@ -13,13 +20,9 @@
   color: var(--color-ink);
 }
 
-.title:focus {
-  outline: none;
-}
-
+.title:focus,
 .title:focus-visible {
-  outline: 2px solid var(--color-red);
-  outline-offset: 2px;
+  outline: none;
 }
 
 .lead {
